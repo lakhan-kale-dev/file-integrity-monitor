@@ -1,0 +1,42 @@
+{
+  "_comment": "Copy this file to config.json and fill in your values.",
+
+  "email": {
+    "enabled": false,
+    "sender":       "you@gmail.com",
+    "password":     "app_password_here",
+    "recipient":    "alerts@company.com",
+    "smtp_host":    "smtp.gmail.com",
+    "smtp_port":    587,
+    "min_severity": "HIGH"
+  },
+
+  "webhook": {
+    "enabled": false,
+    "url":          "https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+    "min_severity": "MEDIUM"
+  },
+
+  "telegram": {
+    "enabled": false,
+    "_setup": "1) Message @BotFather → /newbot → copy token. 2) Message @userinfobot → copy your id.",
+    "bot_token":    "123456789:ABCDefGhIJKlmNoPQRsTUVwxyZ",
+    "chat_id":      "987654321",
+    "min_severity": "LOW"
+  },
+
+  "pushbullet": {
+    "enabled": true,
+    "access_token": "o.rlcD5FWfbWW2YXh5L4FRets1f4550SfO",
+    "min_severity": "LOW"
+  },
+
+  "fast2sms": {
+    "enabled": true,
+    "_setup": "1) Register at https://www.fast2sms.com  2) Go to Settings → Dev API → copy your API key.",
+    "_note": "Free tier gives ~Rs.50 credits on signup. Indian mobile numbers only.",
+    "api_key":      "YOUR_FAST2SMS_API_KEY_HERE",
+    "to":           "9876543210",
+    "min_severity": "HIGH"
+  }
+}

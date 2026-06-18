@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  fim:
+    build: .
+    container_name: fim-monitor
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./watched:/watched          # directory to monitor
+      - ./fim_data.db:/app/fim_data.db  # persist database
+      - ./config.json:/app/config.json  # notification config
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  # Optional: run baseline init first
+  # docker-compose run --rm fim-init
+  fim-init:
+    build: .
+    container_name: fim-init
+    volumes:
+      - ./watched:/watched
+      - ./fim_data.db:/app/fim_data.db
+    command: ["init", "/watched"]
+    profiles: ["init"]
